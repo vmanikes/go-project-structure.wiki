@@ -3,7 +3,7 @@
 
 While I was on the lookout for building a good structure, there were some books and blogs that inspired me. The 2 main ones are
 
-- Clean Architecture 
+- [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
 - [Netflix Hexagonal Architecture](https://netflixtechblog.com/ready-for-changes-with-hexagonal-architecture-b315ec967749)
 
-While 
+Reading these articles before proceeding further will greatly help you understand the intricacies of the code structure
