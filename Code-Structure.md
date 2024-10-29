@@ -67,3 +67,7 @@
 ```
 
 # Structure Explanation
+
+On the root level for a Go project we will need to have 2 things
+- `go.mod` file, this file has to be on the root for your IDE's or LSP's to identify the project as a Go project. If its not in root then you will have to fight with the IDE or LSP to configure it. Since the idea of this structure is to make your life easy, let's keep it in the root of the project
+- `src/` directory will contain the meat of your service, this is where all the Go code lives. When someone looks at your repo and wants to see the Go code, this is where they should go
