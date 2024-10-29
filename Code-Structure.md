@@ -2,7 +2,7 @@
 
 ```
 ├── README.md
-├── go.mod.go
+├── go.mod
 └── src
     ├── cmd
     │   ├── command_1
@@ -65,3 +65,5 @@
                 │   └── impl_2.go
                 └── interface.go
 ```
+
+# Structure Explanation
