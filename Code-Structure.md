@@ -30,8 +30,6 @@
         │       └── v1
         │           ├── handlers.go
         │           └── models.go
-        ├── metrics
-        │   └── metrics.go
         ├── middlewares
         │   ├── grpc
         │   │   └── middleware.go
@@ -86,7 +84,13 @@ Ideally, if there are multiple commands it's better to give each command a uniqu
 
 By segregating the commands this way you will organize the code into appropriate responsibilities
 
-### `internal` directory
-The `internal` directory contains all the source code related to the app like business logic, middlewares, handlers, etc. As the name implies `internal` directory contains all the internal code specific to the application. The only dir that is allowed to use this directory is the `cmd`. No other packages should import anything from it.
+### `internal` Package
+The `internal` package contains all the source code related to the app like business logic, middleware, handlers, etc. As the name implies `internal` package contains all the internal code specific to the application. The only dir that is allowed to use this package is `cmd`, Although I say that, any package within the internal package can use the packages within it ( make sure there is no [circular dependency](https://blog.jauhar.dev/blog/2023/10/29/why-circular-import-is-illegal-in-go/). No other packages should import anything from it.
 
-Now I will explain the internals of the `internal` directory step by step. But before doing that I want to mention one important thing that I saw in other Go projects and its about the `util` package and `pkg` directory. This structure strongly discourages using these things because they eventually become a dumping ground for all "miscellaneous" things. The goal of this structure is to promote the readability of a project not the inverse
+Now I will explain the internals of the `internal` package step by step. But before doing that I want to mention one important thing that I saw in other Go projects and its about the `util` package and `pkg` directory. This structure strongly discourages using these things because they eventually become a dumping ground for all "miscellaneous" things. The goal of this structure is to promote the readability of a project not the inverse
+
+#### `config` Package
+The `config` package contains the application config like HTTP Server config, Database config, 3rd party config, etc. 
+
+#### `entity` Package
+I do not want to dwell on what an `entity` means because if you already read till here it means that you read the [Hexagonal Architecture](https://netflixtechblog.com/ready-for-changes-with-hexagonal-architecture-b315ec967749) blog. If you have not I would highly recommend reading that before proceeding further
