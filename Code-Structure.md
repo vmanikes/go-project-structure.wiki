@@ -1,4 +1,4 @@
-# Structure Tree
+# Sample Structure Tree
 
 ```
 ├── README.md
