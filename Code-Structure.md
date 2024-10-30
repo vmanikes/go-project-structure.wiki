@@ -126,4 +126,10 @@ This way all the handlers, and models ( request and response types ) that belong
 
 #### `middlewares` Package
 The `middlewares` package will contain HTTP middleware's or GRPC interceptors or Messaging middleware's. Depending on the request type, its better to create a separate package for each request type as shown in the structure above. 
+
 There is no need for a concept of `domain` here because usually middlewares are global for an application
+
+***
+
+#### `server` Pacakage
+Similar to `middlewares` package, the `server` package is also global to the application and will contain code that typically handles routing and middleware initialization
