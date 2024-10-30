@@ -135,3 +135,8 @@ There is no need for a concept of `domain` here because usually middlewares are 
 Similar to `middlewares` package, the `server` package is also global to the application and will contain code that typically handles routing and middleware initialization.
 
 Similar to `middlewares` package, Depending on the request type, its better to create a separate package for each type of server as shown in the sample structure above
+
+***
+
+#### `services` Package
+This package will contain all the business logic for your application. 
