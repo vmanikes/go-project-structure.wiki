@@ -1,7 +1,6 @@
 # Sample Structure Tree
 
 ```
-├── README.md
 ├── go.mod
 └── src
     ├── cmd
@@ -19,17 +18,20 @@
         │       └── entity.go
         ├── handlers
         │   ├── grpc
-        │   │   └── v1
-        │   │       ├── handlers.go
-        │   │       └── models.go
+        │   │   └── domain_1
+        │   │       └── v1
+        │   │           ├── handlers.go
+        │   │           └── models.go
         │   ├── http
-        │   │   └── v1
-        │   │       ├── handlers.go
-        │   │       └── models.go
+        │   │   └── domain_1
+        │   │       └── v1
+        │   │           ├── handlers.go
+        │   │           └── models.go
         │   └── messaging
-        │       └── v1
-        │           ├── handlers.go
-        │           └── models.go
+        │       └── domain_1
+        │           └── v1
+        │               ├── handlers.go
+        │               └── models.go
         ├── middlewares
         │   ├── grpc
         │   │   └── middleware.go
@@ -96,6 +98,14 @@ Now I will explain the internals of the `internal` package step by step. But bef
 The `config` package contains the application config like HTTP Server config, Database config, 3rd party config, etc. 
 
 #### `entity` Package
-I do not want to dwell on what an `entity` means because if you already read till here it means that you read the [Hexagonal Architecture](https://netflixtechblog.com/ready-for-changes-with-hexagonal-architecture-b315ec967749) blog. If you have not I would highly recommend reading that before proceeding further.
+I do not want to dwell on what an `entity` means because if you already read till here it means that you read the [Hexagonal Architecture](https://netflixtechblog.com/ready-for-changes-with-hexagonal-architecture-b315ec967749) blog. If you have not, I would highly recommend reading that before proceeding further.
 
-If you see the sample structure above I have separated entities into their own domains. It promotes readability and makes it easier to identify which entity belongs to which domain
+If you see the sample structure above, I have separated entities into their own domains. It promotes readability and makes it easier to identify which entity belongs to which domain
+
+#### `handlers` Package
+The `handlers` package will contain your application's handlers or controllers ( if you are coming from a non-Go language ). The `handlers` package will contain sub-packages depending on your application's request handling style. For example,
+- If your application is `RESTful` based then we will create a `http` package within the `handlers` package
+- If your application is `GRPC` based then we will create a `grpc` package within the `handlers` package
+- If your application is `Async` based ( meaning it reads messages from a queue like Kafka ) then we will create a `messaging` package within the `handlers` package
+
+
