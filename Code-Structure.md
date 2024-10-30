@@ -98,4 +98,4 @@ The `config` package contains the application config like HTTP Server config, Da
 #### `entity` Package
 I do not want to dwell on what an `entity` means because if you already read till here it means that you read the [Hexagonal Architecture](https://netflixtechblog.com/ready-for-changes-with-hexagonal-architecture-b315ec967749) blog. If you have not I would highly recommend reading that before proceeding further.
 
-If you see the sample structure above I have separated entities into their own domains
+If you see the sample structure above I have separated entities into their own domains. It promotes readability and makes it easier to identify which entity belongs to which domain
