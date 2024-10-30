@@ -70,6 +70,9 @@ On the root level for a Go project we will need to have 2 things
 - `go.mod` file, this file has to be on the root for your IDE's or LSP's to identify the project as a Go project. If its not in root then you will have to fight with the IDE or LSP to configure it. Since the idea of this structure is to make your life easy, let's keep it in the root of the project
 - `src/` directory will contain the meat of your service, this is where all the Go code lives. When someone looks at your repo and wants to see the Go code, this is where they should go
 
+## What is a domain?
+Before explaining the structure, I wanted to explain what a domain means in a nutshell. A domain represents the primary area of focus for the software being developed—the sphere of knowledge, behaviors, and business rules that the application seeks to address. The term "domain" is often used interchangeably with "business domain" or "problem domain."
+
 ## `src` directory
 `src/` directory will contain 2 dirs
 - `cmd`
@@ -93,4 +96,6 @@ Now I will explain the internals of the `internal` package step by step. But bef
 The `config` package contains the application config like HTTP Server config, Database config, 3rd party config, etc. 
 
 #### `entity` Package
-I do not want to dwell on what an `entity` means because if you already read till here it means that you read the [Hexagonal Architecture](https://netflixtechblog.com/ready-for-changes-with-hexagonal-architecture-b315ec967749) blog. If you have not I would highly recommend reading that before proceeding further
+I do not want to dwell on what an `entity` means because if you already read till here it means that you read the [Hexagonal Architecture](https://netflixtechblog.com/ready-for-changes-with-hexagonal-architecture-b315ec967749) blog. If you have not I would highly recommend reading that before proceeding further.
+
+If you see the sample structure above I have separated entities into their own domains
