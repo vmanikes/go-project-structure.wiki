@@ -118,10 +118,12 @@ The `handlers` package will contain your application's handlers or controllers (
 - If your application is `GRPC` then we will create a `grpc` package within the `handlers` package
 - If your application is `Async` ( meaning it reads messages from a queue like Kafka ) then we will create a `messaging` package within the `handlers` package
 
-Once you decided the type of your application ( `http`, `grpc` or `messaging` ), we will now create a sub-package within it with the convention `{domain_name}/{version}`. For example, if your domain is `payments` with HTTP-based handlers then the structure would be something like `handlers/http/payments/v1`
+Once you decide the type of your application ( `http`, `grpc` or `messaging` ), we will now create a sub-package within it with the convention `{domain_name}/{version}`. For example, if your domain is `payments` with HTTP-based handlers then the structure would be something like `handlers/http/payments/v1`
 
-This way all the handlers, models ( request and response types ) that belong to a specific domain of a specific version are sitting together in one place 😉 
+This way all the handlers, and models ( request and response types ) that belong to a specific domain of a specific version are sitting together in one place 😉 
 
 ***
 
 #### `middlewares` Package
+The `middlewares` package will contain HTTP middleware's or GRPC interceptors or Messaging middleware's. Depending on the request type, its better to create a separate package for each request type as shown in the structure above. 
+There is no need for a concept of `domain` here because usually middlewares are global for an application
