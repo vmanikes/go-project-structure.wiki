@@ -47,22 +47,16 @@
         │   └── messaging
         │       └── server.go
         └── services
-            ├── domain_1
-            │   ├── datastore
-            │   │   ├── interface.go
-            │   │   ├── mongo
-            │   │   │   ├── mongo.go
-            │   │   │   └── types.go
-            │   │   └── mysql
-            │   │       ├── mysql.go
-            │   │       └── types.go
-            │   ├── domain_1_impl.go
-            │   └── interface.go
-            └── domain_2_thirdparty
-                ├── domain_2_impl_1
-                │   └── impl_1.go
-                ├── domain_2_impl_2
-                │   └── impl_2.go
+            └── domain_1
+                ├── datastore
+                │   ├── interface.go
+                │   ├── mongo
+                │   │   ├── mongo.go
+                │   │   └── types.go
+                │   └── mysql
+                │       ├── mysql.go
+                │       └── types.go
+                ├── domain_1_impl.go
                 └── interface.go
 ```
 
@@ -142,3 +136,24 @@ Similar to `middlewares` package, Depending on the request type, its better to c
 This package will contain all the business logic for your application. If you see the above structure each domain is self-contained as its package. One domain can depend on other domains as long as they are not causing any circular dependency issues. 
 
 ##### `domain_1` Package
+P.S `domain_1` is just a mere example that I am taking here for the sake of simplicity, you should name your domains appropriately.
+
+Each domain package must contain a file called `interface.go` which will act as a contract on what this domain will be doing. For example, if the domain is `users` then the `interface.go` file should contain something like below
+```
+type UserService interface {
+    GetUser()
+    CreateUser()
+    ...
+}
+```
+
+The idea of having an `interface.go` file is to have the ability to 
+- Mock the interface and write unit tests
+- Have a strong contract to swap implementations without relying on concrete implementations
+
+Once the interface is defined, we can create other `.go` files to implement the interface
+
+###### What if my domain wants to have a datalayer?
+If your domain wants to have an interaction with a datastore, you can create a directory within the domain called `datastore` with a file called `interface.go` that defines what Data layer methods the business logic will call. Once the interface is defined, we can create packages within the `datastore` package for different database implementations.
+
+For example, in the above structure, there are 2 packages with name `mongo` and `mysql`. Let's say you start an application with `mysql` as a database requirement and you implement the methods defined in the datastore interface. Now there is a requirement that you want to change the implementation from `mysql` to `mongo`. Now instead of changing all the `mysql` code, what you do is create a new package called `mongo` within `datastore` and implement the datastore interface. This way now in the domain, you just swap the mysql implementation with mongo. The business logic stays the same
