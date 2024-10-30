@@ -131,5 +131,5 @@ There is no need for a concept of `domain` here because usually middlewares are 
 
 ***
 
-#### `server` Pacakage
+#### `server` Package
 Similar to `middlewares` package, the `server` package is also global to the application and will contain code that typically handles routing and middleware initialization
