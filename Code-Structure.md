@@ -139,4 +139,6 @@ Similar to `middlewares` package, Depending on the request type, its better to c
 ***
 
 #### `services` Package
-This package will contain all the business logic for your application. 
+This package will contain all the business logic for your application. If you see the above structure each domain is self-contained as its package. One domain can depend on other domains as long as they are not causing any circular dependency issues. 
+
+##### `domain_1` Package
