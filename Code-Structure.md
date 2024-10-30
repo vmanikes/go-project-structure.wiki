@@ -104,8 +104,12 @@ If you see the sample structure above, I have separated entities into their own 
 
 #### `handlers` Package
 The `handlers` package will contain your application's handlers or controllers ( if you are coming from a non-Go language ). The `handlers` package will contain sub-packages depending on your application's request handling style. For example,
-- If your application is `RESTful` based then we will create a `http` package within the `handlers` package
-- If your application is `GRPC` based then we will create a `grpc` package within the `handlers` package
-- If your application is `Async` based ( meaning it reads messages from a queue like Kafka ) then we will create a `messaging` package within the `handlers` package
+- If your application is `RESTful` then we will create a `http` package within the `handlers` package
+- If your application is `GRPC` then we will create a `grpc` package within the `handlers` package
+- If your application is `Async` ( meaning it reads messages from a queue like Kafka ) then we will create a `messaging` package within the `handlers` package
+
+Once you decided the type of your application ( `http`, `grpc` or `messaging` ), we will now create a sub-package within it with the convention `{domain_name}/{version}`. For example, if your domain is `payments` with HTTP-based handlers then the structure would be something like `handlers/http/payments/v1`
+
+This way all the handlers that belong to a specific domain of a specific version are sitting together in one place 😉 
 
 
