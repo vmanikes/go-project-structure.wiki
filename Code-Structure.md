@@ -81,7 +81,12 @@ On the root level for a Go project we will need to have 2 things
 The `cmd` directory acts as the entry point into your app, Be it starting up your app, running a database migration, or running something ad-hoc, This is the place where it has to live. The code in this directory does not and should not contain any business logic, it only contains the application initialization logic.
 
 Ideally, if there are multiple commands it's better to give each command a unique name as a dir in the `cmd` directory and create `.go` files inside it. For example, if you have a web server with some database migrations the `cmd` dir will look something like this
-- `src/cmd/app/main.go` - This file/command will be responsible for starting the application / server
+- `src/cmd/app/main.go` - This file/command will be responsible for starting the application/server
 - `src/cmd/migrations/main.go` - This file/command will be responsible for starting the database migrations
 
 By segregating the commands this way you will organize the code into appropriate responsibilities
+
+### `internal` directory
+The `internal` directory contains all the source code related to the app like business logic, middlewares, handlers, etc. As the name implies `internal` directory contains all the internal code specific to the application. The only dir that is allowed to use this directory is the `cmd`. No other packages should import anything from it.
+
+Now I will explain the internals of the `internal` directory step by step. But before doing that I want to mention one important thing that I saw in other Go projects and its about the `util` package and `pkg` directory. This structure strongly discourages using these things because they eventually become a dumping ground for all "miscellaneous" things. The goal of this structure is to promote the readability of a project not the inverse
