@@ -83,24 +83,34 @@ Before explaining the structure, I wanted to explain what a domain means in a nu
 ### `cmd` directory
 The `cmd` directory acts as the entry point into your app, Be it starting up your app, running a database migration, or running something ad-hoc, This is the place where it has to live. The code in this directory does not and should not contain any business logic, it only contains the application initialization logic.
 
+***
+
 Ideally, if there are multiple commands it's better to give each command a unique name as a dir in the `cmd` directory and create `.go` files inside it. For example, if you have a web server with some database migrations the `cmd` dir will look something like this
 - `src/cmd/app/main.go` - This file/command will be responsible for starting the application/server
 - `src/cmd/migrations/main.go` - This file/command will be responsible for starting the database migrations
 
 By segregating the commands this way you will organize the code into appropriate responsibilities
 
+***
+
 ### `internal` Package
 The `internal` package contains all the source code related to the app like business logic, middleware, handlers, etc. As the name implies `internal` package contains all the internal code specific to the application. The only dir that is allowed to use this package is `cmd`, Although I say that, any package within the internal package can use the packages within it ( make sure there is no [circular dependency](https://blog.jauhar.dev/blog/2023/10/29/why-circular-import-is-illegal-in-go/). No other packages should import anything from it.
 
 Now I will explain the internals of the `internal` package step by step. But before doing that I want to mention one important thing that I saw in other Go projects and its about the `util` package and `pkg` directory. This structure strongly discourages using these things because they eventually become a dumping ground for all "miscellaneous" things. The goal of this structure is to promote the readability of a project not the inverse
 
+***
+
 #### `config` Package
 The `config` package contains the application config like HTTP Server config, Database config, 3rd party config, etc. 
+
+***
 
 #### `entity` Package
 I do not want to dwell on what an `entity` means because if you already read till here it means that you read the [Hexagonal Architecture](https://netflixtechblog.com/ready-for-changes-with-hexagonal-architecture-b315ec967749) blog. If you have not, I would highly recommend reading that before proceeding further.
 
 If you see the sample structure above, I have separated entities into their own domains. It promotes readability and makes it easier to identify which entity belongs to which domain
+
+***
 
 #### `handlers` Package
 The `handlers` package will contain your application's handlers or controllers ( if you are coming from a non-Go language ). The `handlers` package will contain sub-packages depending on your application's request handling style. For example,
@@ -110,6 +120,8 @@ The `handlers` package will contain your application's handlers or controllers (
 
 Once you decided the type of your application ( `http`, `grpc` or `messaging` ), we will now create a sub-package within it with the convention `{domain_name}/{version}`. For example, if your domain is `payments` with HTTP-based handlers then the structure would be something like `handlers/http/payments/v1`
 
-This way all the handlers that belong to a specific domain of a specific version are sitting together in one place 😉 
+This way all the handlers, models ( request and response types ) that belong to a specific domain of a specific version are sitting together in one place 😉 
 
+***
 
+#### `middlewares` Package
