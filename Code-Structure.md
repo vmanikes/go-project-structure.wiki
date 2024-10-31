@@ -133,7 +133,7 @@ Similar to `middlewares` package, Depending on the request type, its better to c
 ***
 
 #### `services` Package
-This package will contain all the business logic for your application. If you see the above structure each domain is self-contained as its package. One domain can depend on other domains as long as they are not causing any circular dependency issues. 
+This package will contain all the business logic for your application. If you see the above structure each domain is self-contained as its package. One domain can depend on other domains as long as they are not causing any circular dependency issues (If one domain want to user other domain, it **MUST** import other domain's interface )
 
 ##### `domain_1` Package
 P.S `domain_1` is just a mere example that I am taking here for the sake of simplicity, you should name your domains appropriately.
@@ -154,6 +154,6 @@ The idea of having an `interface.go` file is to have the ability to
 Once the interface is defined, we can create other `.go` files to implement the interface
 
 ###### What if my domain wants to have a datalayer?
-If your domain wants to have an interaction with a datastore, you can create a directory within the domain called `datastore` with a file called `interface.go` that defines what Data layer methods the business logic will call. Once the interface is defined, we can create packages within the `datastore` package for different database implementations.
+If your domain wants to interact with a datastore, you can create a directory within the domain called `datastore` with a file called `interface.go` that defines what data layer methods the business logic will call. Once the interface is defined, we can create packages within the `datastore` package for different database implementations ( As shown in the tree above ).
 
 For example, in the above structure, there are 2 packages with name `mongo` and `mysql`. Let's say you start an application with `mysql` as a database requirement and you implement the methods defined in the datastore interface. Now there is a requirement that you want to change the implementation from `mysql` to `mongo`. Now instead of changing all the `mysql` code, what you do is create a new package called `mongo` within `datastore` and implement the datastore interface. This way now in the domain, you just swap the mysql implementation with mongo. The business logic stays the same
