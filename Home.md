@@ -9,6 +9,9 @@ This structure helped build applications that are
 - Ready for changes
 - Easier to test
 
+What is this structure ideal for?
+- Microservices and Monoliths
+
 I hope this structure will help you in your Go journey :D
 
 ![Gophers Heart Balloon](https://github.com/user-attachments/assets/6db7bfe0-4c15-4f06-881b-ad7e58861a87)
