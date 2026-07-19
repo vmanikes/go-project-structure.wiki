@@ -189,6 +189,26 @@ internal/
 
 The `order` service can import `customer.CustomerRepository` interface without creating circular dependency because it's importing the **interface**, not the implementation.
 
+### The failure this prevents
+
+This isn't a style preference — it's what keeps the compiler happy. If `order` imported the `customer` *implementation*, and `customer` ever reached back into `order` (say, to look up a customer's order history), you'd get two packages importing each other:
+
+```
+services/order    ──imports──▶ services/customer (impl)
+services/customer ──imports──▶ services/order    (impl)
+```
+
+Go rejects this outright — there is no flag to disable it:
+
+```
+import cycle not allowed
+package go-project-structure/src/internal/services/order
+	imports go-project-structure/src/internal/services/customer
+	imports go-project-structure/src/internal/services/order
+```
+
+Referencing by ID (so you never import the other domain's *entity*) and depending only on its *interface* (so the import graph stays one-directional) is exactly what makes the cycle impossible to form. If two domains genuinely need each other's data synchronously, that's a signal to rethink the boundary — or lift the coordination into a higher-level service or a domain event — rather than crossing implementations.
+
 ## When Entities Share Concepts Across Domains
 
 If two domains need to share a concept (like "Customer" appearing in both Sales and Support contexts), DDD recommends modeling them separately in each bounded context:

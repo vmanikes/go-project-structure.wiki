@@ -157,3 +157,47 @@ Once the interface is defined, we can create other `.go` files to implement the 
 If your domain wants to interact with a datastore, you can create a directory within the domain called `datastore` with a file called `interface.go` that defines what data layer methods the business logic will call. Once the interface is defined, we can create packages within the `datastore` package for different database implementations ( As shown in the tree above ).
 
 For example, in the above structure, there are 2 packages with name `mongo` and `mysql`. Let's say you start an application with `mysql` as a database requirement and you implement the methods defined in the datastore interface. Now there is a requirement that you want to change the implementation from `mysql` to `mongo`. Now instead of changing all the `mysql` code, what you do is create a new package called `mongo` within `datastore` and implement the datastore interface. This way now in the domain, you just swap the mysql implementation with mongo. The business logic stays the same
+
+***
+
+> Want to see all of this wired together as one request end to end? See [Example: The `orders` Domain, End to End](Example-Orders-Domain-End-to-End).
+
+# A few things the structure leaves you to decide
+
+The tree above tells you *where* code goes. These are the three questions that come up next.
+
+## Loading configuration
+The `config` package holds the *shape* of your settings, but something has to populate it. Do that **once, in `cmd/*/main.go`**, before wiring anything else — never sprinkle `os.Getenv` through your services.
+
+- Load from environment variables (12-factor) and/or a file, and **validate on startup**. A missing DB DSN should stop the process, not surface as a nil-pointer panic on the first request.
+- Pass the resulting typed config value (or the sub-structs each layer needs) down through constructors. Layers receive config as arguments; they never reach out for it.
+
+```go
+func main() {
+    cfg, err := config.Load() // env + optional file, validated here
+    if err != nil {
+        log.Fatalf("config: %v", err)
+    }
+    db := openMySQL(cfg.MySQL)
+    // ...
+}
+```
+
+***
+
+## When to cut a new handler version
+The `v1`, `v2` directories version the **transport contract**, not the business logic.
+
+- **Cut a `v2` only for a breaking wire change** — a renamed/removed field, a changed type, a new required input. Additive, backward-compatible changes stay in `v1`.
+- **The `services` layer is never versioned.** `v1` and `v2` handlers both call the same `services/{domain}` interface, each with its own `models.go` doing its own conversion to/from the entity. If two versions truly need different behavior, branch inside the service on an explicit argument — don't fork the service.
+- Delete a version only once its consumers are gone. Keeping `v1` and `v2` side by side is the whole point of the convention.
+
+***
+
+## Testing
+The interface-per-layer rule exists so each layer is testable in isolation:
+
+- **Services** are tested against **mock datastores and mock peer-domain services** — implement the interface with a fake, inject it, assert on business behavior. No real DB needed.
+- **Handlers** are tested with a mock service and `net/http/httptest`, asserting the request⇄entity⇄response conversion and status codes.
+- **Datastore implementations** get integration tests against a real (or containerized) DB, since their whole job is the DB round-trip and the row⇄entity mapping.
+- Keep mocks next to the interface they mock, or generate them with `mockgen`. Table-driven tests are the Go norm here.
